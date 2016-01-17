@@ -1,5 +1,6 @@
+The `PropertyGroup` abstract class lets you define your program's configuration properties with little boilerplate.
 
-Define property groups of property keys by deriving objects from `PropertyGroup`.  Define keys as delegated read-only properties (vals) of the object that delegate to a property type.
+Define property groups of property keys by deriving objects from `PropertyGroup` and defining read-only properties (vals) of the object that delegate to a property type.
 
 For example, the following declaration defines three properties, a URI property named `database.uri` and two string properties named `database.username` and `database.password`.
 
