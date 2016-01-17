@@ -60,7 +60,7 @@ database.username=admin
 database.password=SDE!DR0923D
 ```
 
-## The `Key` Class
+## The Key Class
 
 If necessary you can define a property keys directly by instantiating the `Key` class. The constructor takes the name and property type as parameters.
 
