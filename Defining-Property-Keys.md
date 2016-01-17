@@ -17,7 +17,7 @@ val web_service by uriType
 
 The `PropertyGroup` abstract class lets you group related configuration keys and refer to them with the same syntax in code and property files.
 
-Define property groups of property keys by deriving objects from `PropertyGroup` and defining read-only properties (vals) of the object that delegate to a property type.
+Define groups of property keys by deriving objects from `PropertyGroup` that have read-only properties (vals) of the object that delegate to a property type.
 
 For example, the following declaration defines three properties, a URI property named `database.uri` and two string properties named `database.username` and `database.password`.
 
@@ -29,7 +29,7 @@ object database : PropertyGroup() {
 }
 ```
 
-Keys are referred to by the same name in both code and property files.   For example, to read the properties defined above from a Configuration object:
+To read the properties defined above from a Configuration object:
 
 ```kotlin
 val config : Configuration = loadConfigurationSomehow()
@@ -39,6 +39,14 @@ val datasource = ExampleDataSource().apply {
     username = config[database.username]
     password = config[database.password]
 }
+```
+
+Keys are referred to by the same name in both code and property files.   For example, in a properties file:
+
+```properties
+database.uri=snarl://rdf.example.com/
+database.username=admin
+database.password=SDE!DR0923D
 ```
 
 ## The `Key` Class
