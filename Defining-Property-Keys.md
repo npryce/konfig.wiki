@@ -1,6 +1,6 @@
-# Simple Property Keys
+## Simple Property Keys
 
-Property keys can be defined by delegated properties that delegate to a property type.  For example:
+Property keys can be defined by delegated properties that delegate to a property type.  This lets you refer to them with the same names in code and property files.  For example:
 
 ```kotlin
 val port by intType
@@ -13,10 +13,9 @@ Keys defined this way are named after the property. Any underscores in the prope
 val web_service by uriType
 ```
 
-# Property Groups
+## Property Groups
 
-
-The `PropertyGroup` abstract class lets you define your program's configuration properties with little boilerplate.
+The `PropertyGroup` abstract class lets you group related configuration keys and refer to them with the same syntax in code and property files.
 
 Define property groups of property keys by deriving objects from `PropertyGroup` and defining read-only properties (vals) of the object that delegate to a property type.
 
@@ -42,7 +41,7 @@ val datasource = ExampleDataSource().apply {
 }
 ```
 
-# The `Key` Class
+## The `Key` Class
 
 The most basic way to define a property key is with the `Key` class, the constructor of which takes the name and property type as parameters.
 
