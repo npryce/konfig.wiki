@@ -1,19 +1,30 @@
-## Simple Property Keys
+## "Magic" Configuration Keys
 
-Property keys can be defined by delegated properties that delegate to a property type.  This lets you refer to them with the same names in code and property files.  For example:
+Property keys can be defined by delegated properties that delegate to a property type.  This lets you refer to them with the same names in code and property files.
+
+### Simple Property Keys
+
+Simple "magic" keys can be defined as vals at package scope. For example:
 
 ```kotlin
 val port by intType
 val service by uriType
 ```
 
-Keys defined this way are named after the property. Any underscores in the property name are converted to hyphens in the key name, so the following declaration defines a key named `web-service`:
+Keys defined this way are named after the property.  In a properties file, these keys would be used like:
+
+```properties
+port=8080
+service=http://backend.example.com/service
+```
+
+Any underscores in the property name are converted to hyphens in the key name, so the following declaration defines a key named `web-service`:
 
 ```kotlin
 val web_service by uriType
 ```
 
-## Property Groups
+### Property Groups
 
 The `PropertyGroup` abstract class lets you group related configuration keys and refer to them with the same syntax in code and property files.
 
@@ -51,7 +62,7 @@ database.password=SDE!DR0923D
 
 ## The `Key` Class
 
-The most basic way to define a property key is with the `Key` class, the constructor of which takes the name and property type as parameters.
+If necessary you can define a property keys directly by instantiating the `Key` class. The constructor takes the name and property type as parameters.
 
 ```kotlin
 val server_port = Key("server.port", intType)
