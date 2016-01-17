@@ -4,7 +4,7 @@ Define property groups of property keys by deriving objects from `PropertyGroup`
 For example, the following declaration defines three properties, a URI property named `database.uri` and two string properties named `database.username` and `database.password`.
 
 ```kotlin
-object database : PropertyGroup {
+object database : PropertyGroup() {
     val uri by uriType
     val username by stringType
     val password by stringType
